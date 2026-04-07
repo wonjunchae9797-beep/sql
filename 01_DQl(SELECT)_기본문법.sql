@@ -320,8 +320,86 @@ SELECT
         --KEEPER_ID IS NULL;
        KEEPER_ID IS NOT NULL;
 ---------------------------------------------------------
-  
-  
- 
- 
- 
+ /*
+  * < IN >
+  *  절 내에 특정값이 목록에 포함되니 값 중 하나와 일치하는지 확인
+  */
+-- ANIMAL 테이블에서 구역코드가(ZONE_ID) Z1이거나 Z2이거나 Z5인 동물들의 이름, 구역코드
+SELECT  
+         ANIMAL_NAME
+       , ZONE_ID
+    FROM 
+         ANIMAL
+   WHERE
+         ZONE_ IN('Z1', 'Z2', 'Z5');
+ /*  
+         ZONE_ID = 'Z1'
+      OR 
+         ZONE_ID = 'Z2'
+      OR 
+         ZONE_ID = 'Z5'
+ */
+
+
+------------------------------------------------------------
+/*
+ * 연산자 우선순위
+ * 1. ()
+ * 2. 산술연산자
+ * 3. 연결연산자
+ * 4. 비교연산자
+ * 5. IS NULL, LIKE, IN
+ * 6. BETWEEN AND
+ * 7. NOT
+ * 8. AND
+ * 9. OR
+ */
+ ------------------------------------------------------
+
+/*
+ * < ORDER BY 절 >
+ * 정렬 용도로 사용하는 구문
+ * 
+ * ORDER BY [컬럼명/별칭/컬럼순번] [ASC/DESC] [NULLS FIRST/NULLS LAST
+ *                          올림차순/내림차순  
+ * ORDER BY를 사용하지 않으면 무조건 정렬이 안된 상대
+ */
+--SELECT * FROM ZONE;
+-- 체중을 오름차순으로 정렬
+SELECT 
+        ANIMAL_NAME
+      , WEIGHT_KG
+   FROM
+        ANIMAL 
+  ORDER        
+     BY
+        WEIGHT_KG DESC;
+
+ SELECT 
+        ANIMAL_NAME
+      , ARRIVAL_DATE
+   FROM 
+        ANIMAL 
+  ORDER      
+     BY 
+        ARRIVAL_DATE DESC NULLS LAST;
+
+ SELECT 
+        ANIMAL_NAME
+      , WEIGHT_KG "체중"
+   FROM
+        ANIMAL 
+  ORDER 
+     BY 
+        "체중";
+
+ SELECT 
+         ANIMAL_NAME
+       , WEIGHT_KG "체중"
+       , 
+    FROM
+         ANIMAL
+ WHERE --2  
+         "체중" > 100;
+ --SELECT문의 가장 마지막에 작성 + 실행 순서도 가장 마지막
+         
